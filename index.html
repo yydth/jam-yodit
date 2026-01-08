@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power Ranger Red Strike Clock</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --ranger-red: #ff0000;
+            --ranger-gold: #ffd700;
+            --visor-black: #111111;
+            --combat-blue: #00f2ff;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: white;
+            font-family: 'Share Tech Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        /* Helmet Construction */
+        .helmet {
+            position: relative;
+            width: 380px;
+            height: 420px;
+            background: var(--ranger-red);
+            border-radius: 120px 120px 180px 180px;
+            border: 8px solid #8b0000;
+            box-shadow: inset 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(255, 0, 0, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Gold Accents */
+        .gold-trim {
+            position: absolute;
+            top: 20px;
+            width: 100%;
+            height: 40px;
+            background: var(--ranger-gold);
+            clip-path: polygon(0 40%, 50% 100%, 100% 40%, 100% 0, 0 0);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Visor (The Screen) */
+        .visor {
+            width: 320px;
+            height: 160px;
+            background: var(--visor-black);
+            border-radius: 30px 30px 80px 80px;
+            border: 4px solid #333;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: inset 0 0 20px var(--ranger-red);
+            overflow: hidden;
+        }
+
+        .visor::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+        }
+
+        .clock-text {
+            font-family: 'Black Ops One', system-ui;
+            font-size: 4.5rem;
+            color: var(--ranger-red);
+            text-shadow: 0 0 10px var(--ranger-red);
+            transition: all 0.3s;
+        }
+
+        .combat-mode .clock-text {
+            color: var(--combat-blue);
+            text-shadow: 0 0 15px var(--combat-blue);
+        }
+
+        .energy-bar {
+            width: 250px;
+            height: 10px;
+            background: #222;
+            border-radius: 5px;
+            margin-top: 15px;
+            border: 1px solid #444;
+            overflow: hidden;
+        }
+
+        .energy-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #ff4d4d, #ff0000);
+            box-shadow: 0 0 10px #ff0000;
+            transition: width 1s linear;
+        }
+
+        .combat-mode .energy-fill {
+            background: linear-gradient(90deg, #4dffff, #00f2ff);
+            box-shadow: 0 0 10px #00f2ff;
+        }
+
+        /* Buttons */
+        .btn-ranger {
+            background: #222;
+            border: 2px solid var(--ranger-gold);
+            color: var(--ranger-gold);
+            padding: 8px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-ranger:hover {
+            background: var(--ranger-gold);
+            color: black;
+        }
+
+        /* Grid Background */
+        #grid-bg {
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background-image: 
+                linear-gradient(rgba(255,0,0,0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,0,0,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            transform: perspective(500px) rotateX(60deg);
+            z-index: -1;
+            animation: grid-move 10s linear infinite;
+        }
+
+        @keyframes grid-move {
+            0% { transform: perspective(500px) rotateX(60deg) translateY(0); }
+            100% { transform: perspective(500px) rotateX(60deg) translateY(50px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="grid-bg"></div>
+
+    <div class="flex flex-col items-center gap-8">
+        <div id="helmet-unit" class="helmet">
+            <div class="gold-trim"></div>
+            
+            <div class="text-[10px] tracking-[0.4em] mb-1 opacity-70">ZORDON INTERFACE v4.0</div>
+            
+            <div class="visor" id="main-visor">
+                <div id="clock" class="clock-text">00:00</div>
+                <div id="status-label" class="text-[10px] text-white opacity-50 mt-[-10px]">MORPHENOMENAL STATUS: OK</div>
+            </div>
+
+            <div class="energy-bar">
+                <div id="energy-fill" class="energy-fill"></div>
+            </div>
+
+            <div class="mt-8 flex flex-col items-center">
+                <div class="text-[12px] font-bold text-black bg-white/20 px-4 py-1 rounded">RANGER UNIT: RED</div>
+            </div>
+        </div>
+
+        <div class="flex gap-4">
+            <button onclick="toggleCombatMode()" class="btn-ranger">It's Morphin Time!</button>
+        </div>
+    </div>
+
+    <script>
+        let isCombatMode = false;
+        let combatTimer;
+
+        function updateClock() {
+            const now = new Date();
+            const h = String(now.getHours()).padStart(2, '0');
+            const m = String(now.getMinutes()).padStart(2, '0');
+            const s = now.getSeconds();
+            
+            if (!isCombatMode) {
+                document.getElementById('clock').textContent = `${h}:${m}`;
+                // Energy fill based on seconds (0-60)
+                const percent = (s / 60) * 100;
+                document.getElementById('energy-fill').style.width = percent + "%";
+            }
+        }
+
+        function toggleCombatMode() {
+            const helmet = document.getElementById('helmet-unit');
+            const visor = document.getElementById('main-visor');
+            const label = document.getElementById('status-label');
+            const clock = document.getElementById('clock');
+            
+            isCombatMode = !isCombatMode;
+
+            if (isCombatMode) {
+                helmet.classList.add('combat-mode');
+                label.textContent = "COMBAT MODE ACTIVE - SCANNING...";
+                startCombatCountdown();
+            } else {
+                helmet.classList.remove('combat-mode');
+                label.textContent = "MORPHENOMENAL STATUS: OK";
+                clearInterval(combatTimer);
+                updateClock();
+            }
+        }
+
+        function startCombatCountdown() {
+            let count = 10;
+            const clock = document.getElementById('clock');
+            clock.textContent = "00:10";
+            
+            combatTimer = setInterval(() => {
+                count--;
+                clock.textContent = `00:${String(count).padStart(2, '0')}`;
+                document.getElementById('energy-fill').style.width = (count * 10) + "%";
+                
+                if (count <= 0) {
+                    toggleCombatMode(); // Otomatis kembali ke jam normal
+                }
+            }, 1000);
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
+
